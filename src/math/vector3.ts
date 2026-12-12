@@ -107,7 +107,7 @@ export class Vector3 {
    * @returns The magnitude of the vector
    */
   public magnitude(): number {
-    return Math.sqrt(this.magnitudeSquared());
+    return Math.hypot(this.x, this.y, this.z);
   }
 
   /**

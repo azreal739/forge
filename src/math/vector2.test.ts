@@ -89,6 +89,14 @@ describe('Vector2', () => {
       expect(vector.magnitude()).toBe(5);
     });
 
+    it('normalizes large and small finite vectors without squaring overflow or underflow', () => {
+      for (const scale of [1e-200, 1e200]) {
+        const vector = new Vector2(3 * scale, 4 * scale);
+        expect(vector.magnitude() / scale).toBeCloseTo(5);
+        expect(vector.normalize().magnitude()).toBeCloseTo(1);
+      }
+    });
+
     it('should calculate magnitude squared', () => {
       const vector = new Vector2(3, 4);
       expect(vector.magnitudeSquared()).toBe(25);
