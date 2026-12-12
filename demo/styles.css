@@ -1,13 +1,139 @@
-html,
+* {
+  box-sizing: border-box;
+}
 body {
-  padding: 0;
   margin: 0;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
-  background-color: rgb(5, 5, 5);
+  background: #0d1018;
+  color: #f4f5ff;
+  font:
+    16px/1.4 system-ui,
+    sans-serif;
 }
 
+main {
+  display: grid;
+  margin: auto;
+  width: min(1320px, 100%);
+  height: 100dvh;
+  min-height: 400px;
+  grid-template: auto 1fr / 1fr 1.12fr;
+  gap: clamp(12px, 2vw, 32px);
+  padding: clamp(12px, 3vw, 48px);
+}
+
+header {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+h1,
+h2 {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+  letter-spacing: -0.04em;
+}
+h1 span {
+  font-weight: 400;
+  color: #bcc4de;
+}
+small,
+h2 {
+  font: 700 0.75rem monospace;
+  text-transform: uppercase;
+  color: #89f6d5;
+  letter-spacing: 0.1em;
+}
+.stage {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background:
+    linear-gradient(#b3d5ff0a 1px, transparent 1px) center / 28px 28px,
+    linear-gradient(90deg, #b3d5ff0a 1px, transparent 1px) center / 28px 28px,
+    radial-gradient(ellipse, #343966, #171b2c 74%);
+  border: 1px solid #495379;
+  border-radius: 20px;
+  padding: clamp(10px, 2vw, 32px);
+}
+.controls,
+.clips {
+  display: grid;
+  gap: 10px;
+}
+.controls {
+  grid-template-columns: repeat(4, 1fr);
+}
+button {
+  background: #202538;
+  color: inherit;
+  border: 1px solid #657291;
+  border-radius: 9px;
+  min-height: 48px;
+  padding: 8px 4px;
+  font: inherit;
+  cursor: pointer;
+}
+kbd {
+  display: block;
+  color: #89f6d5;
+  font-weight: bold;
+}
+button:hover,
+button:active {
+  background: #414c71;
+}
+button:focus-visible {
+  outline: 3px solid #89f6d5;
+  outline-offset: 2px;
+}
+.clips {
+  grid-template: repeat(4, 1fr) / repeat(2, 1fr);
+}
+.clips > div {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  text-align: center;
+  color: #c7cfe8;
+  background: #181d2c;
+  border: 1px solid #2c3348;
+  border-radius: 12px;
+  padding: 6px;
+  font: 0.85rem monospace;
+}
+#forge-game-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
 canvas {
   position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 740px) and (orientation: portrait) {
+  main {
+    grid-template: auto 2fr 3fr / 1fr;
+    min-height: 550px;
+  }
+  .controls {
+    gap: 5px;
+  }
+  .clips {
+    gap: 6px;
+  }
+  small,
+  .clips > div {
+    font-size: 0.72rem;
+  }
+}
+@media (max-width: 740px) {
+  button {
+    font-size: 0.8rem;
+  }
+  small {
+    letter-spacing: normal;
+  }
 }

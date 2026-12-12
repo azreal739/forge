@@ -2,12 +2,61 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + TS</title>
+    <title>Forge · Sprite lab</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <main>
+      <header>
+        <h1>Forge <span>/ Sprite lab</span></h1>
+        <small>2D animation</small>
+      </header>
+      <section class="stage" aria-label="Interactive adventurer">
+        <h2>Playground</h2>
+        <div id="adventurer-controllable"></div>
+        <div class="controls">
+          <button data-action="runL"><kbd>A</kbd> Left</button>
+          <button data-action="runR"><kbd>D</kbd> Right</button>
+          <button data-action="jump"><kbd>W</kbd> Jump</button>
+          <button data-action="attack"><kbd>Space</kbd> Attack</button>
+        </div>
+      </section>
+      <section class="clips" aria-label="Animation previews">
+        <div>
+          <div id="ship-animation-spin"></div>
+          Spin
+        </div>
+        <div>
+          <div id="ship-animation-spin-random"></div>
+          Random spin
+        </div>
+        <div>
+          <div id="adventurer-animation-idle"></div>
+          Idle
+        </div>
+        <div>
+          <div id="adventurer-animation-idle-half"></div>
+          Half idle
+        </div>
+        <div>
+          <div id="adventurer-animation-run"></div>
+          Run
+        </div>
+        <div>
+          <div id="adventurer-animation-attack1"></div>
+          Attack 1
+        </div>
+        <div>
+          <div id="adventurer-animation-attack3"></div>
+          Attack 3
+        </div>
+        <div>
+          <div id="adventurer-animation-die"></div>
+          Fall
+        </div>
+      </section>
+    </main>
     <script type="module" src="/src/game.ts"></script>
   </body>
 </html>
