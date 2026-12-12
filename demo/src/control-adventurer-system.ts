@@ -10,6 +10,13 @@ import { ADVENTURER_ANIMATIONS } from './animationEnums';
 import { ControlAdventurerComponent } from './control-adventurer-component';
 
 export class ControlAdventurerSystem extends System {
+  private pending: string | undefined;
+
+  /** Use the same state transitions for toolbar clicks as for key presses. */
+  public queue(action: string): void {
+    this.pending = action;
+  }
+
   private readonly _inputsManager: InputManager;
   constructor(inputsManager: InputManager) {
     super('control adventurer', [
@@ -30,26 +37,28 @@ export class ControlAdventurerSystem extends System {
       FlipComponent.symbol,
     );
 
+    const command = this.pending;
+    this.pending = undefined;
     const attackAction = this._inputsManager.getAction<TriggerAction>('attack');
     const runRAction = this._inputsManager.getAction<TriggerAction>('runR');
     const runLAction = this._inputsManager.getAction<TriggerAction>('runL');
     const jumpAction = this._inputsManager.getAction<TriggerAction>('jump');
 
     if (
-      jumpAction?.isTriggered &&
+      (command === 'jump' || jumpAction?.isTriggered) &&
       imageAnimationComponent.currentAnimationSetName !==
         ADVENTURER_ANIMATIONS.jump
     ) {
       // jump always happens immediately
       imageAnimationComponent.setCurrentAnimation(ADVENTURER_ANIMATIONS.jump);
-    } else if (runLAction?.isTriggered) {
+    } else if (command === 'runL' || runLAction?.isTriggered) {
       // run and attack happen at the end of the current animation
       imageAnimationComponent.nextAnimationSetName = ADVENTURER_ANIMATIONS.run;
       flipComponent.flipX = true;
-    } else if (runRAction?.isTriggered) {
+    } else if (command === 'runR' || runRAction?.isTriggered) {
       imageAnimationComponent.nextAnimationSetName = ADVENTURER_ANIMATIONS.run;
       flipComponent.flipX = false;
-    } else if (attackAction?.isTriggered) {
+    } else if (command === 'attack' || attackAction?.isTriggered) {
       imageAnimationComponent.nextAnimationSetName =
         ADVENTURER_ANIMATIONS.attack1;
     }
